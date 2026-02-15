@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Love Checker</title>
+</head>
+<body>
+    <div class="love-checker-page">
+        <h1>Seberapa Besar Cintamu ke Aku Ndut?</h1>
+        <div class="love-checker">
+            <label for="loveInput">Masukkan persentase cintamu:</label>
+            <input type="number" id="loveInput" placeholder="Masukkan persentase" />
+            <button id="checkLove">Submit</button>
+            <p id="loveMessage"></p>
+        </div>
+        <a href="index.html" class="back-link">Kembali ke halaman utama</a>
+    </div>
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="music/valentine.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <script>
+        document.getElementById('checkLove').addEventListener('click', () => {
+            const loveInput = document.getElementById('loveInput');
+            const loveMessage = document.getElementById('loveMessage');
+            const loveValue = parseFloat(loveInput.value);
+
+            if (isNaN(loveValue) || loveValue < 0) {
+                loveMessage.textContent = 'Masukkan angka yang valid!';
+                loveMessage.style.color = 'red';
+            } else if (loveValue < 50) {
+                loveMessage.textContent = 'IHH, kok cuma segitu sih ndutt :('; 
+                loveMessage.style.color = 'orange';
+            } else if (loveValue >= 50 && loveValue <= 90) {
+                loveMessage.textContent = 'kamu masih belum sepenuhnya mencintaiku ndut anjay'; 
+                loveMessage.style.color = 'yellow';
+            } else if (loveValue > 90 && loveValue <= 100) {
+                loveMessage.textContent = 'love u so muchh sayanggkuu cintaakuuu! 💕';
+                loveMessage.style.color = 'pink';
+            } else if (loveValue > 100) {
+                loveMessage.textContent = 'Sayangg kamuu banyakk banyakk cintaa kamuu banyaak banyakkk💖';
+                loveMessage.style.color = 'purple';
+            }
+
+            loveMessage.style.display = 'block'; // Ensure the message is visible
+        });
+
+        // Add particle effect (falling hearts)
+        function createParticleEffect() {
+            const particleContainer = document.createElement('div');
+            particleContainer.classList.add('particle-container');
+            document.body.appendChild(particleContainer);
+
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 2 + 3 + 's';
+                particleContainer.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 5000);
+            }, 300);
+        }
+        // Add custom cursor
+        function addCustomCursor() {
+            const cursor = document.createElement('div');
+            cursor.classList.add('custom-cursor');
+            document.body.appendChild(cursor);
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.pageX + 'px';
+                cursor.style.top = e.pageY + 'px';
+            });
+        }
+
+        // Initialize features
+        window.addEventListener('load', () => {
+            createParticleEffect();
+            addQuizInteraction();
+            addCustomCursor();
+        });
+    </script>
+</body>
+</html>

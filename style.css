@@ -1,0 +1,552 @@
+/* General styles */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3), url('https://example.com/valentine-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+.title {
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Envelope styles */
+.envelope {
+    position: relative;
+    margin: 0 auto;
+    width: 350px;
+    height: 250px;
+    background: linear-gradient(135deg, #ffffff, #f3f3f3);
+    border: 2px solid #ff4f81;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(255, 79, 129, 0.5);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, #ff4f81, #ff6a9d);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform 0.5s ease;
+    transform-origin: top center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2), inset 0 0 5px rgba(255, 79, 129, 0.5);
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    height: 80%;
+    background: linear-gradient(135deg, #ffffff, #f9f9f9);
+    border: 2px solid #ff4f81;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: translate(-50%, 100%);
+    transition: transform 0.5s ease;
+    padding: 30px;
+    font-size: 1.3rem;
+    color: #444;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    line-height: 1.8;
+    border-radius: 15px;
+}
+
+.envelope.open .letter {
+    transform: translate(-50%, -50%);
+}
+
+/* Confetti styles */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    opacity: 0.7;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Valentine moment styles */
+.valentine-moment {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease-in-out;
+    margin-bottom: 100x; /* Add space below the card */
+}
+
+.valentine-moment h1 {
+    font-size: 2.5rem;
+    color: #ff4f81;
+    margin-bottom: 20px;
+}
+
+.valentine-moment p {
+    font-size: 1.2rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Floating photos styles */
+.background .floating-photo {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    animation: none;
+    opacity: 0.9;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path d=\"M50 15C35-10 0 10 0 40c0 30 50 60 50 60s50-30 50-60c0-30-35-50-50-25z\" fill=\"white\"/></svg>');
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path d=\"M50 15C35-10 0 10 0 40c0 30 50 60 50 60s50-30 50-60c0-30-35-50-50-25z\" fill=\"white\"/></svg>');
+    mask-size: cover;
+    -webkit-mask-size: cover;
+}
+
+/* Heart animation styles */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('images/hearts.png') no-repeat center center;
+    background-size: contain;
+    animation: love-float 5s infinite ease-in-out;
+}
+
+@keyframes love-float {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-50px) scale(1.2);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Instruction text styles */
+.instruction {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: 'Poppins', sans-serif;
+    animation: fadeIn 2s ease-in-out infinite alternate;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0.7;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Love checker styles */
+.love-checker {
+    position: absolute;
+    bottom: 31%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.love-checker label {
+    font-size: 1.5rem;
+    color: #ff4f81;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.love-checker input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    border: 2px solid #ff4f81;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.3s;
+    input:focus {
+        border-color: #ff6a9d;
+    }
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.love-checker button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ff4f81, #ff6a9d);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+}
+
+.love-checker button:hover {
+    background: linear-gradient(135deg, #ff6a9d, #ff4f81);
+}
+
+.love-checker p {
+    margin-top: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Transition button styles */
+.transition-button {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ff4f81, #ff6a9d);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s;
+}
+
+.transition-button:hover {
+    background: linear-gradient(135deg, #ff6a9d, #ff4f81);
+}
+
+/* Position love-checker in empty space */
+.love-checker {
+    margin-top: 20px; /* Ensure it is placed in an empty space */
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* Improved Love Checker Page Styles */
+.love-checker-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.love-checker-page h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.back-link {
+    margin-top: auto;
+    margin-bottom: 100px;
+    font-size: 1.2rem;
+    color: #fff;
+    text-decoration: none;
+    background: #ff4f81;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background 0.3s;
+    align-self: center;
+}
+
+.back-link:hover {
+    background: #ff6a9d;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .envelope {
+        width: 300px;
+        height: 200px;
+    }
+
+    .love-checker {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .love-checker-page h1 {
+        font-size: 2.5rem;
+    }
+
+    .valentine-moment {
+        width: 90%;
+        max-width: 350px;
+        padding: 20px;
+        margin-bottom: 80px;
+    }
+
+    .valentine-moment h1 {
+        font-size: 1.8rem;
+    }
+
+    .valentine-moment p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .transition-button {
+        bottom: 8%;
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        width: 250px;
+        height: 180px;
+    }
+
+    .love-checker-page h1 {
+        font-size: 2rem;
+    }
+
+    .love-checker label {
+        font-size: 1.2rem;
+    }
+
+    .love-checker input, .love-checker button {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    .valentine-moment {
+        width: 85%;
+        max-width: 300px;
+        padding: 15px;
+        margin-bottom: 100px;
+    }
+
+    .valentine-moment h1 {
+        font-size: 1.5rem;
+    }
+
+    .valentine-moment p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .transition-button {
+        bottom: 10%;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Particle Effect Styles */
+.particle-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.particle {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: url('images/hearts.png') no-repeat center center;
+    background-size: contain;
+    animation: particle-fall linear infinite;
+}
+
+@keyframes particle-fall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+/* Custom Cursor Styles */
+.custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: url('images/hearts.png') no-repeat center center;
+    background-size: contain;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+}
+
+/* Personalized Message Styles */
+.personal-message {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Flower Animation Styles */
+.flower-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100px;
+    height: 200px;
+    z-index: 10;
+    transition: transform 2s ease-in-out;
+}
+
+.flower-container.grow {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.flower-stem {
+    width: 10px;
+    height: 100%;
+    background: #4caf50;
+    border-radius: 5px;
+    position: relative;
+}
+
+.flower-petal {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, #ff4f81, #ff6a9d);
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    animation: bloom 2s ease-in-out forwards;
+    animation-delay: 1.5s;
+}
+
+@keyframes bloom {
+    0% {
+        transform: translateX(-50%) scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+}

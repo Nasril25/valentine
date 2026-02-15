@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Happy Valentine</title>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container">
+        <div class="instruction">Click the envelope to open your surprise!</div>
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="letter" id="letter">
+                <p class="message">Click to reveal your surprise!</p>
+            </div>
+        </div>
+        <div class="valentine-moment" id="valentineMoment">
+            <h1>Happy Valentine Sayanggg!</h1>
+            <p>hari ini merupakan hari spesial buat pasangan di seluruh dunia, aku mau ngucapin happy valentine ya buat sayanggkuu cintakuu!, terimakasih sudah hadir di kehidupanku dan membawa sebuah perubahan yang cukup besar dihidupku. maaf valentine tahun ini aku cuman bisa ngasih sebuah ucapan aja, maaf juga kamu di valentine ini nda bisa ngerasain valentine pada umumnya yang biasanya ada coklat, bunga trus ada hadiahnya, tapi aku janji bakal ngasih kamu semua itu nanti pada waktunya asikk, temani aku berproses terus ya ndutt. semoga kita terus berlayar ya sayangg.
+            love you so muchhh sayanggg!
+            </p>
+        </div>
+    </div>
+    <button id="toLoveChecker" class="transition-button" onclick="location.href='love-checker.html'">Seberapa Besar Cintamu ke aku</button>
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="music/valentine.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <script src="script.js"></script>
+    <script>
+        // Add particle effect (falling hearts)
+        function createParticleEffect() {
+            const particleContainer = document.createElement('div');
+            particleContainer.classList.add('particle-container');
+            document.body.appendChild(particleContainer);
+
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 2 + 3 + 's';
+                particleContainer.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 5000);
+            }, 300);
+        }
+
+        // Add custom cursor
+        function addCustomCursor() {
+            const cursor = document.createElement('div');
+            cursor.classList.add('custom-cursor');
+            document.body.appendChild(cursor);
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.pageX + 'px';
+                cursor.style.top = e.pageY + 'px';
+            });
+        }
+
+        // Add personalized message
+        function addPersonalizedMessage() {
+            const name = prompt('Masukkan nama kamu:');
+            if (name) {
+                const message = document.createElement('p');
+                message.textContent = `Selamat datang, ${name}! Love u so muchhh!`;
+                message.classList.add('personal-message');
+                document.body.prepend(message);
+            }
+        }
+
+        // Initialize features
+        window.addEventListener('load', () => {
+            createParticleEffect();
+            addCustomCursor();
+            addPersonalizedMessage();
+        });
+    </script>
+</body>
+</html>
